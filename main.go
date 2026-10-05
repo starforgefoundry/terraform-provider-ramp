@@ -19,7 +19,7 @@ func main() {
 	flag.Parse()
 
 	err := providerserver.Serve(context.Background(), provider.New(version), providerserver.ServeOpts{
-		Address: "registry.opentofu.org/starforgefoundry/ramp",
+		Address: "registry.terraform.io/starforgefoundry/ramp",
 		Debug:   debug,
 	})
 	if err != nil {
