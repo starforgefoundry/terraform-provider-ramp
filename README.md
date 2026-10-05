@@ -51,8 +51,5 @@ go build ./...
 go test ./...
 ```
 
-From the parent `staff` repo, `mise run setup` builds this provider into the
-repo-local filesystem mirror so `tofu init` can install it without a registry.
-
 The unit tests run the client against an `httptest` server — no Ramp
 credentials needed.
