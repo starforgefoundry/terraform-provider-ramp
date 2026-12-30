@@ -15,6 +15,7 @@ func TestResourceSchemasAreValid(t *testing.T) {
 		"ramp_user":       NewUserResource,
 		"ramp_department": NewDepartmentResource,
 		"ramp_location":   NewLocationResource,
+		"ramp_fund":       NewFundResource,
 	} {
 		t.Run(name, func(t *testing.T) {
 			resp := &resource.SchemaResponse{}

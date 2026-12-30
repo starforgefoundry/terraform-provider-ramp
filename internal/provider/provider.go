@@ -30,6 +30,8 @@ var defaultScopes = []string{
 	"departments:write",
 	"locations:read",
 	"locations:write",
+	"funds:read",
+	"funds:write",
 }
 
 // New returns the provider factory tfprotov6 servers expect.
@@ -57,7 +59,7 @@ func (p *rampProvider) Metadata(_ context.Context, _ provider.MetadataRequest, r
 
 func (p *rampProvider) Schema(_ context.Context, _ provider.SchemaRequest, resp *provider.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		Description: "Manage people, departments, and locations in Ramp via the Developer API.",
+		Description: "Manage people, departments, locations, and funds in Ramp via the Developer API.",
 		Attributes: map[string]schema.Attribute{
 			"client_id": schema.StringAttribute{
 				Optional:    true,
@@ -135,6 +137,7 @@ func (p *rampProvider) Resources(_ context.Context) []func() resource.Resource {
 		NewUserResource,
 		NewDepartmentResource,
 		NewLocationResource,
+		NewFundResource,
 	}
 }
 

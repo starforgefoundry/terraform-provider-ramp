@@ -2,7 +2,7 @@
 page_title: "Ramp Provider"
 subcategory: ""
 description: |-
-  Manage people, departments, and locations in Ramp.
+  Manage people, departments, locations, and funds in Ramp.
 ---
 
 # Ramp Provider
@@ -18,7 +18,7 @@ offboarding, and deactivating them are all declarative.
 2. Under **Grant types**, enable **Client credentials**.
 3. Grant the scopes the provider needs:
    `users:read`, `users:write`, `departments:read`, `departments:write`,
-   `locations:read`, `locations:write`. Narrow this with the provider's
+   `locations:read`, `locations:write`, `funds:read`, `funds:write`. Narrow this with the provider's
    `scopes` argument if your app grants fewer — the token request fails if
    you ask for a scope the app does not have.
 4. Copy the client ID and secret.
@@ -61,6 +61,8 @@ resource "ramp_user" "linda" {
 
 - **No hard delete.** Destroying a `ramp_user` deactivates them; destroying a
   `ramp_department` or `ramp_location` only drops it from state.
+- **Fund ownership is dashboard-only.** Changing `owner_id` on a `ramp_fund`
+  terminates the fund and creates a new one.
 - **Email is immutable.** Changing `email` replaces the resource, which
   deactivates the old account and invites the new address.
 - **Custom fields and `employee_id` are read-only.** Ramp's HRIS sync owns them.

@@ -130,11 +130,12 @@ type errorEnvelope struct {
 }
 
 type request struct {
-	method string
-	path   string
-	query  url.Values
-	body   any
-	out    any
+	method  string
+	path    string
+	query   url.Values
+	headers map[string]string
+	body    any
+	out     any
 }
 
 func (c *Client) do(ctx context.Context, req request) error {
@@ -160,6 +161,9 @@ func (c *Client) do(ctx context.Context, req request) error {
 		}
 		httpReq.Header.Set("Accept", "application/json")
 		httpReq.Header.Set("User-Agent", c.userAgent)
+		for name, value := range req.headers {
+			httpReq.Header.Set(name, value)
+		}
 		if payload != nil {
 			httpReq.Header.Set("Content-Type", "application/json")
 		}
